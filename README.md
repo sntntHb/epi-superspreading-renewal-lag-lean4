@@ -1,6 +1,6 @@
 # Overdispersed Superspreading, Wallinga–Lipsitch Generation-Interval Bias, and Surveillance-Lag Deconvolution (Lean 4 & Open-Data Validation)
 
-[![Verify Lean 4](https://github.com/sntntHb/epi-superspreading-renewal-lag-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/epi-superspreading-renewal-lag-lean4/actions/workflows/verify.yml)
+[![Verify Lean 4](https://github.com/sntntHb/epi-superspreading-renewal-lag-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/epi-superspreading-renewal-lag-lean4/actions/workflows/verify.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25568924.svg)](https://doi.org/10.5281/zenodo.25568924)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A standalone Lean 4.36.0 mathematical epidemiology formalization and reproducible real open-data validation study covering:
@@ -35,3 +35,7 @@ python3 scripts/generate_figures.py
 
 - Manuscript: [`paper/PAPER.md`](paper/PAPER.md) | [`paper/manuscript.tex`](paper/manuscript.tex) | [`paper/manuscript.pdf`](paper/manuscript.pdf)
 - Vector SVGs: [`figures/fig1_superspreading_extinction_pareto.svg`](figures/fig1_superspreading_extinction_pareto.svg), [`figures/fig2_wallinga_lipsitch_bias.svg`](figures/fig2_wallinga_lipsitch_bias.svg), [`figures/fig3_surveillance_lag_countries.svg`](figures/fig3_surveillance_lag_countries.svg), [`figures/fig4_targeted_control_leadtime.svg`](figures/fig4_targeted_control_leadtime.svg)
+
+## Citation & Permanent Archive
+- **Zenodo Version DOI (`v1.0.0`):** [`10.5281/zenodo.25568924`](https://doi.org/10.5281/zenodo.25568924)
+- **Zenodo Concept DOI (all versions):** [`10.5281/zenodo.25568923`](https://doi.org/10.5281/zenodo.25568923)
