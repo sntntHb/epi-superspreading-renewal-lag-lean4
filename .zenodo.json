@@ -1,0 +1,30 @@
+{
+  "title": "Overdispersed Superspreading Branching Processes, Wallinga–Lipsitch Generation-Interval Bias, and Surveillance-Lag Deconvolution in Mathematical Epidemiology: Lean 4 Formalization and Multi-Country Open-Data Validation",
+  "upload_type": "software",
+  "description": "<p>This repository provides a standalone Lean 4.36.0 formalization and multi-country open-data validation study of three foundational mechanisms in mathematical epidemiology: (1) Lloyd-Smith negative-binomial superspreading branching extinction and the variance paradox, (2) two-stratum superspreader spectral amplification and targeted control dominance, (3) all-shape Wallinga–Lipsitch renewal-equation generation-interval bias, and (4) surveillance convolution-lag under-reporting, post-intervention false-alarm persistence, and early-warning lead-time burden savings.</p><p>The standalone <code>Init</code>-only Lean 4.36.0 file (<code>SuperspreadingRenewalLag.lean</code>, 2,080 lines, 181 theorems, 46 definitions, 556 audited declarations, 0 external imports, 0 warnings, standard axioms <code>[propext, Classical.choice, Quot.sound]</code> only) proves the strict dispersion extinction hierarchy 0 &lt; q_2 &lt; 1/R_0 = q_1 &lt; q_{1/2} &lt; 1, targeted vs. uniform control dominance, all-shape Wallinga–Lipsitch monotonicity (1 + x/a)^a &lt; (1 + x/(a+1))^{a+1} for all a ≥ 1 via strict Bernoulli inequality, and convolution-lag false-alarm persistence, cross-checked by 10,000 exact-rational trials (<code>verify_all.py</code>).</p><p>Accompanying the formal theory (release <code>v1.0.0</code>), <code>scripts/validate_open_data.py</code> evaluates these predictions on public JHU CSSE COVID-19 Global Confirmed, Global Deaths, and 3,256 US County datasets, documenting +7.1 to +10.5 pp SIR herd-immunity underestimation across six major nations, 13–14 day case-to-death lags in Germany/Japan/India, extreme US county concentration (80% of cases in top 2.7%–5.9% of counties), and explicit caveats including test-rationing negative peak lags in the UK, France, and Sweden. Includes full manuscript, LaTeX source, compiled PDF, and four vector SVG figures.</p>",
+  "creators": [
+    {
+      "name": "Takeyama, Keito"
+    }
+  ],
+  "keywords": [
+    "mathematical epidemiology",
+    "Lean 4",
+    "formal verification",
+    "superspreading",
+    "branching processes",
+    "Wallinga-Lipsitch",
+    "renewal equation",
+    "surveillance lag",
+    "open-data validation"
+  ],
+  "license": "mit",
+  "version": "v1.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/sntntHb/epi-superspreading-renewal-lag-lean4",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization or open-data validation suite, please cite it using the metadata below."
+title: "Overdispersed Superspreading Branching Processes, Wallinga–Lipsitch Generation-Interval Bias, and Surveillance-Lag Deconvolution in Mathematical Epidemiology: Lean 4 Formalization and Multi-Country Open-Data Validation"
+version: 1.0.0
+date-released: 2026-12-23
+license: MIT
+repository-code: "https://github.com/sntntHb/epi-superspreading-renewal-lag-lean4"
+url: "https://github.com/sntntHb/epi-superspreading-renewal-lag-lean4"
+authors:
+  - family-names: "Takeyama"
+    given-names: "Keito"
+abstract: >-
+  Standalone Lean 4.36.0 (Init-only, 2,080 lines, 181 theorems, 46 definitions, 556 audited
+  declarations, zero external imports, zero warnings, standard axioms [propext, Classical.choice,
+  Quot.sound] only) formalization and multi-country open-data validation study unifying Lloyd-Smith
+  negative-binomial superspreading extinction and variance paradox, two-stratum targeted control
+  leverage, all-shape Wallinga-Lipsitch renewal-equation generation-interval bias, and surveillance
+  convolution-lag false-alarm persistence and lead-time savings, evaluated against public JHU CSSE
+  COVID-19 Global Confirmed/Deaths and 3,256 US County datasets.
+keywords:
+  - mathematical-epidemiology
+  - lean4
+  - superspreading
+  - branching-processes
+  - renewal-equation
+  - wallinga-lipsitch
+  - surveillance-lag
+  - open-data-validation

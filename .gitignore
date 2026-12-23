@@ -1,0 +1,9 @@
+*.olean
+*.ilean
+*.trace
+.lake/
+data/raw/
+__pycache__/
+*.pyc
+Audit.lean
+paper/manuscript_print.html

@@ -1,0 +1,455 @@
+{
+  "generated_utc": "2026-12-23T13:42:10.857197+00:00",
+  "datasets": {
+    "jhu_global_confirmed": {
+      "name": "JHU CSSE COVID-19 Global Confirmed Time Series",
+      "url": "https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_time_series/time_series_covid19_confirmed_global.csv",
+      "citation": "Dong, E., Du, H., & Gardner, L. (2020). An interactive web-based dashboard to track COVID-19 in real time. The Lancet Infectious Diseases, 20(5), 533-534.",
+      "bytes": 1819904,
+      "sha256": "e6234a59eec4359d2577358b5220e1a7e3da74c162913cdb7d882db1413f98c2",
+      "rows": 289
+    },
+    "jhu_global_deaths": {
+      "name": "JHU CSSE COVID-19 Global Deaths Time Series",
+      "url": "https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_time_series/time_series_covid19_deaths_global.csv",
+      "citation": "Dong, E., Du, H., & Gardner, L. (2020). JHU CSSE COVID-19 Data Repository (Global Deaths).",
+      "bytes": 1255258,
+      "sha256": "4e87757a3e059c45650a1e1856614f8e339ee3c70653c378a7ba6f7b0ee8c72e",
+      "rows": 289
+    },
+    "jhu_us_confirmed": {
+      "name": "JHU CSSE COVID-19 US County-Level Confirmed Time Series",
+      "url": "https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_time_series/time_series_covid19_confirmed_US.csv",
+      "citation": "Dong, E., Du, H., & Gardner, L. (2020). JHU CSSE COVID-19 Data Repository (US County Level).",
+      "bytes": 17801222,
+      "sha256": "e8fe5837b1a7ce09e6187ef778bf69fdcfa9fcd7015b1ba597f248b0736d8cf3",
+      "rows": 3342
+    }
+  },
+  "test1_and_2_wallinga_and_lag": [
+    {
+      "country": "US",
+      "r_per_day": 0.3098,
+      "x_rTg": 1.5492,
+      "R0_a1_sir": 2.5492,
+      "R0_a2_erlang": 3.1492,
+      "R0_a3_erlang": 3.4869,
+      "R0_inf_exp": 4.7077,
+      "hit_a1_pct": 60.77,
+      "hit_a3_pct": 71.32,
+      "delta_hit_pp": 10.55,
+      "xcorr_lag_days": 3,
+      "xcorr_r": 0.9637,
+      "peak_lag_days": 13,
+      "leadtime_burden_mult": 2.53,
+      "lag_status": "clean_positive_lag"
+    },
+    {
+      "country": "Spain",
+      "r_per_day": 0.234,
+      "x_rTg": 1.1698,
+      "R0_a1_sir": 2.1698,
+      "R0_a2_erlang": 2.5119,
+      "R0_a3_erlang": 2.6853,
+      "R0_inf_exp": 3.2214,
+      "hit_a1_pct": 53.91,
+      "hit_a3_pct": 62.76,
+      "delta_hit_pp": 8.85,
+      "xcorr_lag_days": 3,
+      "xcorr_r": 0.9342,
+      "peak_lag_days": 3,
+      "leadtime_burden_mult": 2.02,
+      "lag_status": "clean_positive_lag"
+    },
+    {
+      "country": "Germany",
+      "r_per_day": 0.2207,
+      "x_rTg": 1.1036,
+      "R0_a1_sir": 2.1036,
+      "R0_a2_erlang": 2.408,
+      "R0_a3_erlang": 2.5593,
+      "R0_inf_exp": 3.0149,
+      "hit_a1_pct": 52.46,
+      "hit_a3_pct": 60.93,
+      "delta_hit_pp": 8.47,
+      "xcorr_lag_days": 14,
+      "xcorr_r": 0.9783,
+      "peak_lag_days": 16,
+      "leadtime_burden_mult": 21.98,
+      "lag_status": "clean_positive_lag"
+    },
+    {
+      "country": "United Kingdom",
+      "r_per_day": 0.1929,
+      "x_rTg": 0.9647,
+      "R0_a1_sir": 1.9647,
+      "R0_a2_erlang": 2.1973,
+      "R0_a3_erlang": 2.3081,
+      "R0_inf_exp": 2.6239,
+      "hit_a1_pct": 49.1,
+      "hit_a3_pct": 56.67,
+      "delta_hit_pp": 7.57,
+      "xcorr_lag_days": 0,
+      "xcorr_r": 0.9448,
+      "peak_lag_days": -9,
+      "leadtime_burden_mult": 1.0,
+      "lag_status": "testing_rationing_artifact"
+    },
+    {
+      "country": "France",
+      "r_per_day": 0.1895,
+      "x_rTg": 0.9476,
+      "R0_a1_sir": 1.9476,
+      "R0_a2_erlang": 2.1721,
+      "R0_a3_erlang": 2.2784,
+      "R0_inf_exp": 2.5794,
+      "hit_a1_pct": 48.65,
+      "hit_a3_pct": 56.11,
+      "delta_hit_pp": 7.46,
+      "xcorr_lag_days": 1,
+      "xcorr_r": 0.5425,
+      "peak_lag_days": -9,
+      "leadtime_burden_mult": 1.21,
+      "lag_status": "testing_rationing_artifact"
+    },
+    {
+      "country": "Italy",
+      "r_per_day": 0.1795,
+      "x_rTg": 0.8975,
+      "R0_a1_sir": 1.8975,
+      "R0_a2_erlang": 2.0989,
+      "R0_a3_erlang": 2.1928,
+      "R0_inf_exp": 2.4536,
+      "hit_a1_pct": 47.3,
+      "hit_a3_pct": 54.4,
+      "delta_hit_pp": 7.1,
+      "xcorr_lag_days": 4,
+      "xcorr_r": 0.9968,
+      "peak_lag_days": 7,
+      "leadtime_burden_mult": 2.05,
+      "lag_status": "clean_positive_lag"
+    },
+    {
+      "country": "India",
+      "r_per_day": 0.1446,
+      "x_rTg": 0.7228,
+      "R0_a1_sir": 1.7228,
+      "R0_a2_erlang": 1.8535,
+      "R0_a3_erlang": 1.911,
+      "R0_inf_exp": 2.0603,
+      "hit_a1_pct": 41.96,
+      "hit_a3_pct": 47.67,
+      "delta_hit_pp": 5.71,
+      "xcorr_lag_days": 13,
+      "xcorr_r": 0.9898,
+      "peak_lag_days": -1,
+      "leadtime_burden_mult": 6.55,
+      "lag_status": "positive_xcorr_unfinished_peak"
+    },
+    {
+      "country": "Brazil",
+      "r_per_day": 0.1282,
+      "x_rTg": 0.6408,
+      "R0_a1_sir": 1.6408,
+      "R0_a2_erlang": 1.7434,
+      "R0_a3_erlang": 1.7874,
+      "R0_inf_exp": 1.8979,
+      "hit_a1_pct": 39.05,
+      "hit_a3_pct": 44.05,
+      "delta_hit_pp": 5.0,
+      "xcorr_lag_days": 0,
+      "xcorr_r": 0.9764,
+      "peak_lag_days": 3,
+      "leadtime_burden_mult": 1.0,
+      "lag_status": "testing_rationing_artifact"
+    },
+    {
+      "country": "Japan",
+      "r_per_day": 0.0944,
+      "x_rTg": 0.472,
+      "R0_a1_sir": 1.472,
+      "R0_a2_erlang": 1.5276,
+      "R0_a3_erlang": 1.5501,
+      "R0_inf_exp": 1.6031,
+      "hit_a1_pct": 32.06,
+      "hit_a3_pct": 35.49,
+      "delta_hit_pp": 3.42,
+      "xcorr_lag_days": 14,
+      "xcorr_r": 0.9459,
+      "peak_lag_days": 18,
+      "leadtime_burden_mult": 3.75,
+      "lag_status": "clean_positive_lag"
+    },
+    {
+      "country": "Sweden",
+      "r_per_day": 0.0402,
+      "x_rTg": 0.2009,
+      "R0_a1_sir": 1.2009,
+      "R0_a2_erlang": 1.2109,
+      "R0_a3_erlang": 1.2146,
+      "R0_inf_exp": 1.2225,
+      "hit_a1_pct": 16.73,
+      "hit_a3_pct": 17.67,
+      "delta_hit_pp": 0.94,
+      "xcorr_lag_days": 0,
+      "xcorr_r": 0.8783,
+      "peak_lag_days": -55,
+      "leadtime_burden_mult": 1.0,
+      "lag_status": "testing_rationing_artifact"
+    }
+  ],
+  "test3_us_county_overdispersion": {
+    "day_60": {
+      "label": "Day 60 (2020-03-22)",
+      "n_counties": 3256,
+      "total_cases": 34809,
+      "mean": 10.69,
+      "cv2": 87.42,
+      "nb_k_hat": 0.0115,
+      "top20pct_case_share_pct": 98.18,
+      "counties_for_80pct": 88,
+      "pct_counties_for_80pct": 2.7,
+      "zero_case_pct": 64.25,
+      "concentration_curve": [
+        {
+          "top_county_pct": 0,
+          "case_share_pct": 0.0
+        },
+        {
+          "top_county_pct": 1,
+          "case_share_pct": 65.28
+        },
+        {
+          "top_county_pct": 2,
+          "case_share_pct": 75.65
+        },
+        {
+          "top_county_pct": 3,
+          "case_share_pct": 81.58
+        },
+        {
+          "top_county_pct": 5,
+          "case_share_pct": 87.79
+        },
+        {
+          "top_county_pct": 10,
+          "case_share_pct": 94.37
+        },
+        {
+          "top_county_pct": 15,
+          "case_share_pct": 96.91
+        },
+        {
+          "top_county_pct": 20,
+          "case_share_pct": 98.18
+        },
+        {
+          "top_county_pct": 30,
+          "case_share_pct": 99.46
+        },
+        {
+          "top_county_pct": 40,
+          "case_share_pct": 100.0
+        },
+        {
+          "top_county_pct": 50,
+          "case_share_pct": 100.0
+        },
+        {
+          "top_county_pct": 60,
+          "case_share_pct": 100.0
+        },
+        {
+          "top_county_pct": 75,
+          "case_share_pct": 100.0
+        },
+        {
+          "top_county_pct": 100,
+          "case_share_pct": 100.0
+        }
+      ]
+    },
+    "day_90": {
+      "label": "Day 90 (2020-04-21)",
+      "n_counties": 3256,
+      "total_cases": 823825,
+      "mean": 253.02,
+      "cv2": 50.48,
+      "nb_k_hat": 0.0198,
+      "top20pct_case_share_pct": 95.56,
+      "counties_for_80pct": 133,
+      "pct_counties_for_80pct": 4.08,
+      "zero_case_pct": 15.36,
+      "concentration_curve": [
+        {
+          "top_county_pct": 0,
+          "case_share_pct": 0.0
+        },
+        {
+          "top_county_pct": 1,
+          "case_share_pct": 56.43
+        },
+        {
+          "top_county_pct": 2,
+          "case_share_pct": 68.59
+        },
+        {
+          "top_county_pct": 3,
+          "case_share_pct": 75.57
+        },
+        {
+          "top_county_pct": 5,
+          "case_share_pct": 82.57
+        },
+        {
+          "top_county_pct": 10,
+          "case_share_pct": 90.04
+        },
+        {
+          "top_county_pct": 15,
+          "case_share_pct": 93.51
+        },
+        {
+          "top_county_pct": 20,
+          "case_share_pct": 95.56
+        },
+        {
+          "top_county_pct": 30,
+          "case_share_pct": 97.73
+        },
+        {
+          "top_county_pct": 40,
+          "case_share_pct": 98.81
+        },
+        {
+          "top_county_pct": 50,
+          "case_share_pct": 99.41
+        },
+        {
+          "top_county_pct": 60,
+          "case_share_pct": 99.73
+        },
+        {
+          "top_county_pct": 75,
+          "case_share_pct": 99.95
+        },
+        {
+          "top_county_pct": 100,
+          "case_share_pct": 100.0
+        }
+      ]
+    },
+    "day_120": {
+      "label": "Day 120 (2020-05-21)",
+      "n_counties": 3256,
+      "total_cases": 1581930,
+      "mean": 485.85,
+      "cv2": 34.81,
+      "nb_k_hat": 0.0287,
+      "top20pct_case_share_pct": 93.99,
+      "counties_for_80pct": 193,
+      "pct_counties_for_80pct": 5.93,
+      "zero_case_pct": 9.64,
+      "concentration_curve": [
+        {
+          "top_county_pct": 0,
+          "case_share_pct": 0.0
+        },
+        {
+          "top_county_pct": 1,
+          "case_share_pct": 47.55
+        },
+        {
+          "top_county_pct": 2,
+          "case_share_pct": 61.0
+        },
+        {
+          "top_county_pct": 3,
+          "case_share_pct": 69.15
+        },
+        {
+          "top_county_pct": 5,
+          "case_share_pct": 77.51
+        },
+        {
+          "top_county_pct": 10,
+          "case_share_pct": 86.96
+        },
+        {
+          "top_county_pct": 15,
+          "case_share_pct": 91.35
+        },
+        {
+          "top_county_pct": 20,
+          "case_share_pct": 93.99
+        },
+        {
+          "top_county_pct": 30,
+          "case_share_pct": 96.91
+        },
+        {
+          "top_county_pct": 40,
+          "case_share_pct": 98.37
+        },
+        {
+          "top_county_pct": 50,
+          "case_share_pct": 99.16
+        },
+        {
+          "top_county_pct": 60,
+          "case_share_pct": 99.61
+        },
+        {
+          "top_county_pct": 75,
+          "case_share_pct": 99.92
+        },
+        {
+          "top_county_pct": 100,
+          "case_share_pct": 100.0
+        }
+      ]
+    }
+  },
+  "test4_lloyd_smith_extinction": [
+    {
+      "R0": 1.5,
+      "q_k016_sars1": 0.8986,
+      "q_k050": 0.7676,
+      "q_k100_geom": 0.6667,
+      "q_k200": 0.575,
+      "q_kinf_poisson": 0.4172
+    },
+    {
+      "R0": 2.0,
+      "q_k016_sars1": 0.8373,
+      "q_k050": 0.6404,
+      "q_k100_geom": 0.5,
+      "q_k200": 0.382,
+      "q_kinf_poisson": 0.2032
+    },
+    {
+      "R0": 3.0,
+      "q_k016_sars1": 0.7622,
+      "q_k050": 0.5,
+      "q_k100_geom": 0.3333,
+      "q_k200": 0.2092,
+      "q_kinf_poisson": 0.0595
+    },
+    {
+      "R0": 5.0,
+      "q_k016_sars1": 0.682,
+      "q_k050": 0.3702,
+      "q_k100_geom": 0.2,
+      "q_k200": 0.0938,
+      "q_kinf_poisson": 0.007
+    },
+    {
+      "R0": 12.0,
+      "q_k016_sars1": 0.5711,
+      "q_k050": 0.226,
+      "q_k100_geom": 0.0833,
+      "q_k200": 0.0212,
+      "q_kinf_poisson": 0.0
+    }
+  ]
+}

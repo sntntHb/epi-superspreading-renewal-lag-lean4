@@ -1,0 +1,65 @@
+name: Verify Lean 4
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Check Lean version and forbidden tokens
+        run: |
+          lean --version
+          python3 - << 'EOF'
+          import pathlib, re, sys
+          t = pathlib.Path("SuperspreadingRenewalLag.lean").read_text(encoding="utf-8")
+          bad = [w for w in ["sorry", "admit", "axiom ", "unsafe ", "implemented_by", "extern ", "debug.skipKernelTC", "#exit", "prelude", "native_decide"] if re.search(r"\b" + re.escape(w.strip()) + r"\b", t)]
+          if bad:
+              print("FORBIDDEN TOKENS FOUND:", bad)
+              sys.exit(1)
+          print("Forbidden-token check passed (0 hits).")
+          EOF
+
+      - name: Compile standalone Lean 4 formalization
+        run: |
+          lean -o SuperspreadingRenewalLag.olean SuperspreadingRenewalLag.lean
+
+      - name: Run Lean.collectAxioms audit
+        run: |
+          cat << 'EOF' > AuditCI.lean
+          import Lean
+          import SuperspreadingRenewalLag
+          open Lean
+          #eval show MetaM Unit from do
+            let env ← getEnv
+            let allowed : List Name := [`propext, `Classical.choice, `Quot.sound]
+            let mut checked := 0
+            let mut bad : List (Name × List Name) := []
+            for (n, _) in env.constants.map₁.toList do
+              if n.getRoot == `SuperspreadingRenewalLag then
+                let axioms := (← Lean.collectAxioms n).toList
+                let extra := axioms.filter (fun a => !(a ∈ allowed))
+                if !extra.isEmpty then
+                  bad := (n, extra) :: bad
+                checked := checked + 1
+            IO.println s!"AUDITED_DECLS={checked} BAD_AXIOMS={bad.length}"
+            if checked == 0 || !bad.isEmpty then
+              throwError s!"Axiom audit failed: checked={checked}, bad={bad}"
+          EOF
+          LEAN_PATH=. lean AuditCI.lean
+          rm -f AuditCI.lean SuperspreadingRenewalLag.olean
+
+      - name: Run independent Python exact-rational verification (10,000 trials)
+        run: |
+          python3 verify_all.py
